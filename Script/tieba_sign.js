@@ -47,7 +47,7 @@ if (typeof $request !== 'undefined' && $request.headers) {
       try {
         let forums = [];
         for (let pn=1; pn<=5; pn++) {
-          const r = await post('https://c.tieba.baidu.com/c/f/forum/like', Object.assign({}, base, {page_no:String(pn), page_size:'200'}));
+          const r = await post('http://c.tieba.baidu.com/c/f/forum/like', Object.assign({}, base, {page_no:String(pn), page_size:'200'}));
           const j = JSON.parse(r.data || '{}');
           const fl = j.forum_list || {};
           const list = [].concat(fl['non-gconforum']||[], fl['gconforum']||[]);
@@ -60,7 +60,7 @@ if (typeof $request !== 'undefined' && $request.headers) {
           if (String(f.is_sign)==='1') { already++; continue; }
           let done=false;
           for (let attempt=0; attempt<2 && !done; attempt++) {
-            const s2 = await post('https://c.tieba.baidu.com/c/c/forum/sign', Object.assign({}, base, {fid:String(f.id), kw:f.name}));
+            const s2 = await post('http://c.tieba.baidu.com/c/c/forum/sign', Object.assign({}, base, {fid:String(f.id), kw:f.name}));
             try { const j=JSON.parse(s2.data); if (j.error_code==='0' || j.error_code===0) done=true; else if(!firstErr) firstErr=f.name+': '+(j.error_msg||j.error_code||s2.data.slice(0,80)); } catch(e) { if(!firstErr) firstErr=s2.data.slice(0,80); }
             if (!done) await sleep(1500);
           }
