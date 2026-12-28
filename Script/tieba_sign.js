@@ -2,7 +2,7 @@
 // http-request 模式: 抓 BDUSS 存本地; cron 模式: 逐吧签到,失败重试1次
 const KEY = 'tieba_cookie';
 if (typeof $request !== 'undefined' && $request.headers) {
-  const cookie = $request.headers['Cookie'] || $request.headers['cookie'] || '';
+  let cookie = $request.headers['Cookie'] || $request.headers['cookie'] || '';
   let full = cookie;
   if (!/BDUSS=/.test(full)) {
     const src = ($request.url||'') + '&' + ($request.body||'');
