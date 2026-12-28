@@ -14,6 +14,8 @@ function add32(a,b){return (a+b)&0xFFFFFFFF}
 // 百度贴吧全吧签到 (Loon)
 // http-request 模式: 抓 BDUSS 存本地; cron 模式: 逐吧签到,失败重试1次
 const KEY = 'tieba_cookie';
+const ARG = typeof $argument === 'object' ? $argument : {};
+const notifyCapture = ARG.captureNotify !== false && ARG.captureNotify !== 'false';
 if (typeof $request !== 'undefined' && $request.headers) {
   let cookie = $request.headers['Cookie'] || $request.headers['cookie'] || '';
   let full = cookie;
@@ -24,7 +26,7 @@ if (typeof $request !== 'undefined' && $request.headers) {
   }
   if (/BDUSS=/.test(full)) { cookie = full;
     const old = $persistentStore.read(KEY);
-    if (old !== cookie && cookie.length >= (old||'').length) { $persistentStore.write(cookie, KEY); $notification.post('贴吧签到','登录态已更新','长度 '+cookie.length+' · BDUSS '+(cookie.includes('BDUSS=')?'有':'无')+' · STOKEN '+(cookie.includes('STOKEN=')?'有':'无')+' · BoxJs 里可查看'); }
+    if (old !== cookie && cookie.length >= (old||'').length) { $persistentStore.write(cookie, KEY); if (notifyCapture) $notification.post('贴吧签到','登录态已更新','长度 '+cookie.length+' · BDUSS '+(cookie.includes('BDUSS=')?'有':'无')+' · STOKEN '+(cookie.includes('STOKEN=')?'有':'无')+' · BoxJs 里可查看'); }
   }
   $done({});
 } else {
