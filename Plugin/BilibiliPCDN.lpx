@@ -1,7 +1,10 @@
 #!name = B站 PCDN 拦截 v1.0.0
 #!desc = 拦截 Bilibili PCDN 节点,减少上行占用与耗电
 #!version = 1.0.0
-#!author = muse
+#!date = 2026-12-28 21:10:00
+#!homepage = https://github.com/DlNpKBpq/To_Loon
+#!loon_version = 3.5.1(983)
+#!author = @muse
 #!tag = 哔哩哔哩
 [Rule]
 DOMAIN-SUFFIX,szbdyd.com,REJECT

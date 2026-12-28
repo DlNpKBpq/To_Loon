@@ -1,7 +1,10 @@
 #!name = FlowerCloud 订阅开关 v1.0.0
 #!desc = 每天 23:54 自动登录 FlowerCloud 打开订阅更新开关,配合 Sub-Store 23:55 同步
 #!version = 1.0.0
-#!author = muse
+#!date = 2026-12-28 21:10:00
+#!homepage = https://github.com/DlNpKBpq/To_Loon
+#!loon_version = 3.5.1(983)
+#!author = @muse
 #!tag = 工具
 [Argument]
 email = input,"",tag=FlowerCloud 邮箱,desc=面板登录邮箱

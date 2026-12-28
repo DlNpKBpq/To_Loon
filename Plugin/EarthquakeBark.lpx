@@ -1,7 +1,10 @@
 #!name = 地震预警 Bark v1.0.0
 #!desc = 每分钟轮询 Wolfx 地震预警(中国地震台网/四川/福建),命中条件时 Bark 重要警告响铃推送
 #!version = 1.0.0
-#!author = muse
+#!date = 2026-12-28 21:10:00
+#!homepage = https://github.com/DlNpKBpq/To_Loon
+#!loon_version = 3.5.1(983)
+#!author = @muse
 #!tag = 工具
 [Argument]
 barkKey = input,"",tag=Bark Key,desc=Bark 设备 key
