@@ -50,7 +50,7 @@ if (typeof $request !== 'undefined' && $request.headers) {
           const fl = j.forum_list || {};
           const list = [].concat(fl['non-gconforum']||[], fl['gconforum']||[]);
           forums = forums.concat(list);
-          if (!list.length) { if (pn===1) $notification.post('贴吧签到调试','forum/like 返回', (r.data||'空').slice(0,180)); break; }
+          if (!list.length) { if (pn===1) $notification.post('贴吧签到调试','forum/like 返回', ('err='+(r.e||'无')+' data='+(r.data||'空')).slice(0,180)); break; }
           if (list.length < 200) break;
         }
         let ok=0, already=0; const fail=[]; let firstErr='';
