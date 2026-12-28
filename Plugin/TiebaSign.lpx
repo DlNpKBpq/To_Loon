@@ -3,7 +3,7 @@
 #!author = muse
 #!tag = 签到
 [Script]
-http-request ^https?:\/\/(tieba|c\.tieba)\.baidu\.com\/ script-path=https://raw.githubusercontent.com/DlNpKBpq/To_Loon/main/Script/tieba_sign.js,tag=贴吧抓Cookie,requires-body=false
+http-request ^https?:\/\/(tieba|c\.tieba|tiebac)\.baidu\.com\/ script-path=https://raw.githubusercontent.com/DlNpKBpq/To_Loon/main/Script/tieba_sign.js,tag=贴吧抓Cookie,requires-body=true
 cron "10 8 * * *" script-path=https://raw.githubusercontent.com/DlNpKBpq/To_Loon/main/Script/tieba_sign.js,tag=贴吧签到
 [MITM]
-hostname = tieba.baidu.com, c.tieba.baidu.com
+hostname = tieba.baidu.com, c.tieba.baidu.com, tiebac.baidu.com

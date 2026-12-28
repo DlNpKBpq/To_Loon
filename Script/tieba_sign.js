@@ -3,7 +3,13 @@
 const KEY = 'tieba_cookie';
 if (typeof $request !== 'undefined' && $request.headers) {
   const cookie = $request.headers['Cookie'] || $request.headers['cookie'] || '';
-  if (/BDUSS=/.test(cookie)) {
+  let full = cookie;
+  if (!/BDUSS=/.test(full)) {
+    const src = ($request.url||'') + '&' + ($request.body||'');
+    const bm = src.match(/BDUSS=([^&;]+)/i);
+    if (bm) full = 'BDUSS=' + decodeURIComponent(bm[1]);
+  }
+  if (/BDUSS=/.test(full)) { cookie = full;
     const old = $persistentStore.read(KEY);
     if (old !== cookie) { $persistentStore.write(cookie, KEY); $notification.post('贴吧签到','登录态已更新','可以手动跑一次签到测试'); }
   }
