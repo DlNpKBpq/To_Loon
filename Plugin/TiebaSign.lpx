@@ -1,6 +1,6 @@
-#!name = 贴吧全吧签到 v1.0.4
+#!name = 贴吧全吧签到 v1.0.5
 #!desc = 打开贴吧 App 自动抓 BDUSS,每天 08:10 全吧签到,失败自动重试
-#!version = 1.0.4
+#!version = 1.0.5
 #!author = muse
 #!tag = 签到
 [Script]
