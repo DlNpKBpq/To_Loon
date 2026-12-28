@@ -1,5 +1,6 @@
-#!name = FlowerCloud 订阅开关
+#!name = FlowerCloud 订阅开关 v1.0.0
 #!desc = 每天 23:54 自动登录 FlowerCloud 打开订阅更新开关,配合 Sub-Store 23:55 同步
+#!version = 1.0.0
 #!author = muse
 #!tag = 工具
 [Argument]

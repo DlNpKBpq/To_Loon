@@ -1,5 +1,6 @@
-#!name = 漫画源健康检查
+#!name = 漫画源健康检查 v1.0.0
 #!desc = 每日检测常用漫画源域名可达性,失效时通知
+#!version = 1.0.0
 #!author = muse
 #!tag = 漫画
 [Script]
