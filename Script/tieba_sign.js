@@ -24,7 +24,7 @@ if (typeof $request !== 'undefined' && $request.headers) {
   }
   if (/BDUSS=/.test(full)) { cookie = full;
     const old = $persistentStore.read(KEY);
-    if (old !== cookie && cookie.length >= (old||'').length) { $persistentStore.write(cookie, KEY); $notification.post('贴吧签到','登录态已更新','可以手动跑一次签到测试'); }
+    if (old !== cookie && cookie.length >= (old||'').length) { $persistentStore.write(cookie, KEY); $notification.post('贴吧签到','登录态已更新','长度 '+cookie.length+' · BDUSS '+(cookie.includes('BDUSS=')?'有':'无')+' · STOKEN '+(cookie.includes('STOKEN=')?'有':'无')+' · BoxJs 里可查看'); }
   }
   $done({});
 } else {

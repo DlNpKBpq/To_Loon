@@ -1,0 +1,20 @@
+{
+  "id": "muse.tieba",
+  "name": "贴吧签到",
+  "author": "@muse",
+  "icon": "https://raw.githubusercontent.com/DlNpKBpq/To_Loon/main/BoxJs/tieba.json",
+  "repo": "https://github.com/DlNpKBpq/To_Loon",
+  "apps": [
+    {
+      "id": "muse.tieba.sign",
+      "name": "贴吧全吧签到 v1.1.0",
+      "keys": ["tieba_cookie"],
+      "settings": [
+        {"id": "tieba_cookie", "name": "登录态 Cookie (含 BDUSS)", "val": "", "type": "textarea", "rows": 4, "desc": "打开贴吧 App 或 Safari 登录后自动抓取,也可手动粘贴"}
+      ],
+      "author": "@muse",
+      "repo": "https://github.com/DlNpKBpq/To_Loon",
+      "script": "https://raw.githubusercontent.com/DlNpKBpq/To_Loon/main/Script/tieba_sign.js"
+    }
+  ]
+}
