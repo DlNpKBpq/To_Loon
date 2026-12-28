@@ -1,0 +1,12 @@
+#!name=BiliSkinProbe
+#!desc=B站皮肤接口探测
+#!version=1.0.0
+#!versionDate=2026-12-28
+#!author=muse
+#!homepage=https://github.com/DlNpKBpq/To_Loon
+
+[Script]
+http-response ^https?:\/\/app\.bilibili\.com\/x\/resource\/show\/skin requires-body=1, script-path=https://raw.githubusercontent.com/DlNpKBpq/To_Loon/main/Script/bili_skin_probe_v100.js, tag=BiliSkinProbe
+
+[MitM]
+hostname = app.bilibili.com
