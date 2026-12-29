@@ -1,0 +1,10 @@
+#!name = 漫画源健康检查 v1.1.0
+#!desc = 每日检测常用漫画源域名可达性,失效时通知
+#!version = 1.1.0
+#!date = 2026-12-28 21:10:00
+#!homepage = https://github.com/DlNpKBpq/To_Loon
+#!loon_version = 3.5.1(983)
+#!author = @muse
+#!tag = 漫画
+[Script]
+cron "0 9 * * *" script-path=https://raw.githubusercontent.com/DlNpKBpq/To_Loon/main/Script/comic_source_check_v110.js,tag=漫画源检查
