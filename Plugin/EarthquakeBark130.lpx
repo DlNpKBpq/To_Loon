@@ -1,0 +1,19 @@
+#!name = 地震预警 Bark v1.3.0
+#!desc = 每分钟轮询 Wolfx 地震预警(中国地震台网/四川/福建),命中条件时 Bark 重要警告响铃推送
+#!version = 1.3.0
+#!date = 2026-12-28 21:10:00
+#!homepage = https://github.com/DlNpKBpq/To_Loon
+#!loon_version = 3.5.1(983)
+#!author = @muse
+#!tag = 工具
+[Argument]
+barkKey = input,"",tag=Bark Key,desc=Bark 设备 key
+lat = input,"35.799409",tag=纬度,desc=你的位置纬度
+lon = input,"118.628849",tag=经度,desc=你的位置经度
+minMag = input,"4.5",tag=最低震级,desc=超过此震级无论距离都推送
+maxKm = input,"600",tag=最大距离km,desc=此距离内无论震级都推送
+[Script]
+cron "* * * * *" script-path=https://raw.githubusercontent.com/DlNpKBpq/To_Loon/main/Script/earthquake_bark_v130.js,tag=地震预警,argument=[{barkKey},{lat},{lon},{minMag},{maxKm}]
+[Rule]
+DOMAIN-SUFFIX,wolfx.jp,DIRECT
+DOMAIN-SUFFIX,day.app,DIRECT
